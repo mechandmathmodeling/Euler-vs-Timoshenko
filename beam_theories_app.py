@@ -9,11 +9,11 @@ st.title("Euler–Bernoulli vs Timoshenko Beam")
 st.sidebar.header("1. Cross-section")
 shape = st.sidebar.radio("Shape", ["Rectangle", "Circle"], horizontal=True)
 if shape == "Rectangle":
-    b = st.sidebar.number_input("Width b (mm)", 1.0, 1000.0, 40.0, 1.0) / 1000
-    h = st.sidebar.number_input("Height h (mm)", 1.0, 1000.0, 60.0, 1.0) / 1000
+    b = st.sidebar.number_input("Width b (mm)", 1.0, 1000.0, 400.0, 1.0) / 1000
+    h = st.sidebar.number_input("Height h (mm)", 1.0, 1000.0, 600.0, 1.0) / 1000
     I, A, kappa = b * h**3 / 12, b * h, 5 / 6
 else:
-    d = st.sidebar.number_input("Diameter d (mm)", 1.0, 1000.0, 50.0, 1.0) / 1000
+    d = st.sidebar.number_input("Diameter d (mm)", 1.0, 1000.0, 500.0, 1.0) / 1000
     I, A, kappa = np.pi * d**4 / 64, np.pi * d**2 / 4, 9 / 10
 
 st.sidebar.header("2. Material")
@@ -27,10 +27,10 @@ loadtype = st.sidebar.selectbox("Load", ["Point load", "Uniform load"])
 L = st.sidebar.number_input("Span L (mm)", 10.0, 100000.0, 1000.0, 1.0) / 1000
 if loadtype == "Point load":
     ld = "Point"
-    F = st.sidebar.number_input("Point load P (N)", 0.0, 1e7, 1000.0, 1.0)
+    F = st.sidebar.number_input("Point load P (N)", 0.0, 1e7, 200000.0, 1.0)
 else:
     ld = "Uniform"
-    F = st.sidebar.number_input("Uniform load q (N/mm)", 0.0, 1e5, 10.0, 0.1) * 1000  # -> N/m
+    F = st.sidebar.number_input("Uniform load q (N/mm)", 0.0, 1e5, 2000.0, 0.1) * 1000  # -> N/m
 
 
 # ---------------- Closed-form deflections ----------------
